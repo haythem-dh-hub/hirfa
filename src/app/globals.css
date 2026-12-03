@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #04060c;
+  --color-panel: #080e1b;
+  --color-panel2: #0d1729;
+  --color-line: #16233d;
+  --color-fg: #e4eeff;
+  --color-muted: #8499bb;
+  --color-neon: #3df2e0;
+  --color-copper: #ff9a4d;
+  --font-display: var(--font-chakra), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+}
+
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  background-image:
+    linear-gradient(rgba(61, 242, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 242, 224, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+}
+
+/* ---------- traced neon edge (cards and inspector) ---------- */
+@keyframes trace {
+  to {
+    --a: 360deg;
+  }
+}
+
+.neon-card {
+  --c: var(--color-neon);
+  position: relative;
+  animation: trace 6s linear infinite;
+}
+
+.neon-edge,
+.neon-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.neon-edge::before,
+.neon-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--a),
+    transparent 0 52%,
+    var(--c) 78%,
+    #fff 88%,
+    transparent 92%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.neon-glow {
+  filter: blur(9px);
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+.neon-glow::before {
+  padding: 4px;
+}
+
+.neon-card:hover .neon-glow {
+  opacity: 1;
+}
+
+/* corner brackets */
+.bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--c);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.bracket.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.bracket.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.bracket.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.bracket.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+/* scanlines over the product stage */
+.scanlines {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px);
+}
+
+/* chamfered button */
+.chamfer {
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+  html { scroll-behavior: auto; }
+  .neon-card { animation: none; }
+}
