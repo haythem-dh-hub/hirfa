@@ -1,5 +1,7 @@
 # Hirfa: 3D artisan store
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/haythem-dh-hub/hirfa?utm_source=readme&utm_medium=badge)
+
 Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · React Three Fiber + drei · Zustand · sharp · optional Stripe Checkout.
 
 ## Run it
